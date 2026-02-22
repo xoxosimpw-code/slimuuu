@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For You 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+}
+
+/* COLLAGE BACKGROUND */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 245, 250, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: -1;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 30px;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.8rem;
+  color: #ff4d88;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #444;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+button {
+  padding: 14px 34px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ff6fa5, #ff3f7f);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 63, 127, 0.4);
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COLLAGE -->
+<div class="bg">
+  <img src="image1.jpeg">
+  <img src="image2.jpeg">
+  <img src="image3.jpeg">
+  <img src="image4.jpeg">
+</div>
+<div class="overlay"></div>
+
+<audio id="music" src="YOUR_MUSIC.mp3" loop></audio>
+
+<div class="screen active">
+  <h1>Hey You 🤍</h1>
+  <p>
+    I made this just for you.  
+    Please tap next and stay with me for a little while.
+  </p>
+  <button onclick="next()">Next ✨</button>
+</div>
+
+<div class="screen">
+  <h1>We’ve been through a lot</h1>
+  <p>
+    Things weren’t always easy.  
+    But even in the hard moments, my heart kept choosing you.
+  </p>
+  <button onclick="next()">Keep going 💗</button>
+</div>
+
+<div class="screen">
+  <h1>This comes from my heart</h1>
+  <p>
+    I don’t want perfect.  
+    I want us — growing, learning, and choosing each other again.
+  </p>
+  <button onclick="next()">Almost there 🥺</button>
+</div>
+
+<div class="screen">
+  <h1>So… 💖</h1>
+  <p style="font-size:1.3rem">
+    Will you be my boyfriend again?
+  </p>
+
+  <div class="buttons">
+    <button onclick="yes()">YES 💕</button>
+    <button onclick="yes()">YES BUT CUTER 💖</button>
+    <button onclick="yes()">OBVIOUSLY YES 🥹</button>
+  </div>
+</div>
+
+<div class="screen">
+  <h1>Thank you 🤍</h1>
+  <p>
+    Thank you for trusting me.  
+    Thank you for choosing us again.  
+    I promise to care, listen, and try — always.
+  </p>
+</div>
+
+<script>
+const screens = document.querySelectorAll('.screen');
+let index = 0;
+
+function next() {
+  document.getElementById('music').play();
+  screens[index].classList.remove('active');
+  index++;
+  screens[index].classList.add('active');
+}
+
+function yes() {
+  next();
+  confetti();
+}
+
+function confetti() {
+  for (let i = 0; i < 90; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 3 + Math.random() * 4 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+</script>
+
+</body>
+</html>
